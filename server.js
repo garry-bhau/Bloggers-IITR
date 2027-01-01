@@ -1,23 +1,13 @@
-const express = require('express')
 const mongoose = require('mongoose')
-const Article = require('./models/article')
-const articleRouter = require('./Routes/articles')
-const methodOverride = require('method-override')
-const app = express()
+const app = require('./app')
 
-mongoose.connect('mongodb://localhost/blog', {
-  useNewUrlParser: true, useUnifiedTopology: true, useCreateIndex: true
-})
+const databaseUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/blog'
+const port = process.env.PORT || 5000
 
-app.set('view engine', 'ejs')
-app.use(express.urlencoded({ extended: false }))
-app.use(methodOverride('_method'))
-
-app.get('/', async (req, res) => {
-  const articles = await Article.find().sort({ createdAt: 'desc' })
-  res.render('articles/index', { articles: articles })
-})
-
-app.use('/articles', articleRouter)
-
-app.listen(5000)
+mongoose.connect(databaseUrl).then(
+  () => app.listen(port, () => console.log(`Open http://localhost:${port}`)),
+  error => {
+    console.error('Cannot connect to MongoDB:', error.message)
+    process.exit(1)
+  }
+)
