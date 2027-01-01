@@ -1,0 +1,4 @@
+.container { max-width: 760px; }
+.article { overflow-wrap: anywhere; }
+.article img { max-width: 100%; height: auto; }
+.article pre { overflow-x: auto; }
